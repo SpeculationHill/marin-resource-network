@@ -1,0 +1,389 @@
+{
+  "title": "Unified Mental Health Services Database Schema",
+  "description": "Schema for standardizing all NAMI and mental health service organizations across USA",
+  "version": "1.0.0",
+  "base_schema": {
+    "identifiers": {
+      "id": {
+        "type": "string",
+        "description": "Unique hash identifier (MD5 of name_state_county)"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "nami_state_pdf",
+          "nami_county_website",
+          "manual_entry",
+          "government_data",
+          "api_source"
+        ],
+        "description": "Where this record originated"
+      },
+      "source_url": {
+        "type": "string",
+        "description": "Original URL where data was found"
+      }
+    },
+    "organization": {
+      "name": {
+        "type": "string",
+        "description": "Legal name of organization"
+      },
+      "organization_type": {
+        "type": "string",
+        "enum": [
+          "State Affiliate",
+          "County Chapter",
+          "Local Program",
+          "Clinical Service",
+          "Peer Support",
+          "Crisis Service",
+          "Education Program",
+          "Advocacy Organization",
+          "Government Agency",
+          "Academic Institution",
+          "Other"
+        ],
+        "description": "Type of organization"
+      },
+      "mission": {
+        "type": "string",
+        "description": "Organization mission statement"
+      },
+      "founded_year": {
+        "type": "integer",
+        "description": "Year organization was founded"
+      },
+      "501c3_status": {
+        "type": "boolean",
+        "description": "Is this a 501(c)(3) nonprofit?"
+      },
+      "ein": {
+        "type": "string",
+        "description": "IRS Employer Identification Number"
+      }
+    },
+    "geography": {
+      "state": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$",
+        "description": "2-letter state code (e.g., CA, NY)"
+      },
+      "county": {
+        "type": "string",
+        "description": "County name (e.g., Marin County)"
+      },
+      "county_fips": {
+        "type": "string",
+        "description": "FIPS code for county (e.g., 06041 for Marin)"
+      },
+      "city": {
+        "type": "string",
+        "description": "City or municipality"
+      },
+      "zip_code": {
+        "type": "string",
+        "description": "Primary ZIP code"
+      },
+      "latitude": {
+        "type": "number",
+        "description": "Latitude for mapping"
+      },
+      "longitude": {
+        "type": "number",
+        "description": "Longitude for mapping"
+      },
+      "service_area": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Geographic areas served (list of cities/regions)"
+      }
+    },
+    "contact": {
+      "primary_phone": {
+        "type": "string",
+        "description": "Main contact phone number (normalized format)"
+      },
+      "alternate_phones": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "main_website": {
+        "type": "string",
+        "format": "uri"
+      },
+      "email": {
+        "type": "string",
+        "format": "email"
+      },
+      "mailing_address": {
+        "type": "string"
+      },
+      "hours_of_operation": {
+        "type": "string",
+        "description": "Operating hours (e.g., 'Mon-Fri 9AM-5PM')"
+      }
+    },
+    "services": {
+      "service_categories": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Mental Health Counseling",
+            "Peer Support",
+            "Crisis Intervention",
+            "Psychiatric Services",
+            "Medication Management",
+            "Case Management",
+            "Education & Advocacy",
+            "Family Support",
+            "Youth Services",
+            "Substance Abuse Treatment",
+            "Housing Support",
+            "Employment Services",
+            "Support Groups",
+            "Telehealth",
+            "Other"
+          ]
+        }
+      },
+      "specific_services": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Detailed list of specific programs offered"
+      },
+      "populations_served": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Adults",
+            "Adolescents",
+            "Children",
+            "Seniors",
+            "LGBTQ+",
+            "Veterans",
+            "First Responders",
+            "Immigrant/Refugee",
+            "Uninsured/Low-income",
+            "Rural Communities",
+            "Urban Communities",
+            "Culturally Specific"
+          ]
+        }
+      },
+      "eligibility_requirements": {
+        "type": "string",
+        "description": "Description of who is eligible for services"
+      },
+      "accepts_insurance": {
+        "type": "boolean"
+      },
+      "insurance_types": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Specific insurance plans accepted"
+      },
+      "sliding_scale": {
+        "type": "boolean",
+        "description": "Offers sliding scale fees?"
+      }
+    },
+    "social_media": {
+      "facebook": {
+        "type": "string",
+        "format": "uri",
+        "description": "Facebook page URL"
+      },
+      "facebook_followers": {
+        "type": "integer"
+      },
+      "instagram": {
+        "type": "string",
+        "format": "uri"
+      },
+      "instagram_followers": {
+        "type": "integer"
+      },
+      "twitter": {
+        "type": "string",
+        "format": "uri",
+        "description": "X (formerly Twitter) URL"
+      },
+      "twitter_followers": {
+        "type": "integer"
+      },
+      "linkedin": {
+        "type": "string",
+        "format": "uri"
+      },
+      "linkedin_followers": {
+        "type": "integer"
+      },
+      "youtube": {
+        "type": "string",
+        "format": "uri"
+      },
+      "youtube_subscribers": {
+        "type": "integer"
+      },
+      "tiktok": {
+        "type": "string",
+        "format": "uri"
+      },
+      "tiktok_followers": {
+        "type": "integer"
+      }
+    },
+    "financial": {
+      "funding_sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Types of funding (grants, donations, government contracts, etc.)"
+      },
+      "annual_budget": {
+        "type": "number",
+        "description": "Annual operating budget (if public)"
+      },
+      "is_government_funded": {
+        "type": "boolean",
+        "description": "Receives government funding?"
+      },
+      "government_funding_sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "quality_metrics": {
+      "nami_affiliation_level": {
+        "type": "string",
+        "enum": [
+          "State Organization",
+          "State Affiliate",
+          "County Chapter",
+          "Program Member",
+          "Partner Organization",
+          "Not Affiliated"
+        ]
+      },
+      "accreditation": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Professional accreditations (JCAHO, CARF, etc.)"
+      },
+      "user_reviews": {
+        "type": "number",
+        "description": "Average user rating"
+      },
+      "review_count": {
+        "type": "integer"
+      }
+    },
+    "metadata": {
+      "collected_date": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When data was collected (ISO 8601)"
+      },
+      "last_verified": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Last time organization info was verified as current"
+      },
+      "data_quality_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Data completeness score (0-1)"
+      },
+      "data_quality_notes": {
+        "type": "string",
+        "description": "Notes on data quality issues"
+      },
+      "needs_verification": {
+        "type": "boolean"
+      },
+      "verification_notes": {
+        "type": "string"
+      }
+    }
+  },
+  "etl_pipeline": {
+    "input_stages": [
+      "NAMI State PDF Directories (50 files)",
+      "NAMI County Website Scraping (650+ county chapters)",
+      "Government Data Sources (County/State health databases)",
+      "Manual Verification & Enrichment"
+    ],
+    "transformation_rules": {
+      "phone_normalization": "(XXX) XXX-XXXX format",
+      "url_normalization": "https:// prefix, no trailing slashes",
+      "state_codes": "2-letter uppercase",
+      "county_fips": "5-digit FIPS codes",
+      "dates": "ISO 8601 format",
+      "deduplication": "MD5(name + state + county) as primary key"
+    },
+    "output_formats": [
+      "JSON (raw data)",
+      "CSV (for spreadsheet analysis)",
+      "Excel (grouped by state like NAMI Master Index)",
+      "PostgreSQL (relational database)",
+      "GeoJSON (for mapping)"
+    ]
+  },
+  "example_record": {
+    "id": "a1b2c3d4e5f6g7h8",
+    "source": "nami_county_website",
+    "source_url": "https://www.narimarincounty.org/",
+    "name": "NAMI Marin County",
+    "organization_type": "County Chapter",
+    "mission": "Leading mental health education, advocacy and support in Marin County",
+    "state": "CA",
+    "county": "Marin County",
+    "county_fips": "06041",
+    "city": "San Rafael",
+    "zip_code": "94901",
+    "primary_phone": "(415) 555-1234",
+    "main_website": "https://www.narimarincounty.org",
+    "email": "info@narimarincounty.org",
+    "service_categories": [
+      "Mental Health Education",
+      "Peer Support",
+      "Advocacy"
+    ],
+    "specific_services": [
+      "Free peer support groups",
+      "Educational presentations",
+      "Family support programs",
+      "Stigma-free campaigns"
+    ],
+    "populations_served": [
+      "Adults",
+      "Families",
+      "Healthcare providers"
+    ],
+    "facebook": "https://www.facebook.com/NAMIMarinCounty",
+    "facebook_followers": 2500,
+    "instagram": "https://www.instagram.com/narimarincounty/",
+    "instagram_followers": 1200,
+    "nami_affiliation_level": "County Chapter",
+    "collected_date": "2025-12-12T00:00:00Z",
+    "last_verified": "2025-12-12T00:00:00Z",
+    "data_quality_score": 0.92
+  }
+}
